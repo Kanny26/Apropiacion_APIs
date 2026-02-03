@@ -138,16 +138,27 @@ const verificarEliminado = async (id) => {
                 'Content-Type': 'application/json',
             },
         });
-    const jsonData = await data.json()
+    const jsonData = await data9.json()
     console.log(jsonData)
 }
 
 // verificarEliminado(3365)
 
 
-const solicitudGeneral = async (id) => {
-    const data10 = await fetch(`http://localhost:3000/posts/${id}`,{)
+const solicitudGeneral = async () => {
+    const dataUsers = await fetch(`http://localhost:3000/users`);
+    const dataPosts= await fetch(`http://localhost:3000/posts`);
+    const dataComments= await fetch(`http://localhost:3000/comments`);
+
+    
+    const Users = await dataUsers.json()
+    const Posts = await dataPosts.json()
+    const Comments = await dataComments.json()
+    // console.log(Users, Posts, Comments) 
+
+    const alldata = {Users, Posts, Comments};
+    JSON.stringify(alldata);
+    console.log(alldata);
+
 }
-
-
-
+solicitudGeneral();
